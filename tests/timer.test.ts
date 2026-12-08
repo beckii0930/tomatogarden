@@ -1,0 +1,11 @@
+import { describe, expect, it } from 'vitest';
+import { complete, defaults, initial, pause, remaining, resume, start } from '../src/timer';
+describe('timer', () => {
+ it('defaults to traditional sessions', () => { expect(defaults).toMatchObject({focus:25, break:5, longBreak:20, cycle:4}); });
+ it('uses timestamps and only awards a finished focus once', () => { let state = start(initial(),'focus',1000,'a'); expect(remaining(state.session!, 61000)).toBe(1440000); expect(complete(state,1500999).entries).toHaveLength(0); state = complete(state,1501000); expect(state.entries).toHaveLength(1); expect(complete(state,2000000).entries).toHaveLength(1); });
+ it('pauses and resumes without counting paused time', () => { let state = start(initial(),'focus',0,'a'); state = pause(state,60000); expect(remaining(state.session!,999999)).toBe(1440000); state = resume(state,1000000); expect(remaining(state.session!,1060000)).toBe(1380000); });
+ it('offers a short break after each focus and a long break after four', () => { let state = initial(); for(let i=0;i<4;i++){state=start(state,'focus',0,String(i)); state=complete(state,1500000); expect(state.breakDue).toBe(true); state=start(state,'break',0,'b'+i); expect(state.session?.duration).toBe((i===3 ? 20 : 5)*60000); state=complete(state,1200000); expect(state.cycleCount).toBe(i===3 ? 0 : i+1); expect(state.breakDue).toBe(false); } expect(state.entries).toHaveLength(4); });
+ it('does not award cancelled sessions', () => { const state = start(initial(),'focus',0,'a'); expect(complete({...state, session:null},2000000).entries).toHaveLength(0); });
+ it('uses the long break after one extended session', () => { let state = initial(); state.settings = { ...state.settings, focus: 90, cycle: 1, longBreak: 20 }; state = complete(start(state,'focus',0,'extended'),5400000); state = start(state,'break',5400000,'rest'); expect(state.session?.duration).toBe(1200000); expect(state.session?.longBreak).toBe(true); });
+ it('uses a short break before the second deep work session', () => { let state = initial(); state.settings = { ...state.settings, focus: 50, break: 10, cycle: 2, longBreak: 20 }; state = complete(start(state,'focus',0,'deep'),3000000); state = start(state,'break',3000000,'rest'); expect(state.session?.duration).toBe(600000); expect(state.session?.longBreak).toBe(false); });
+});
