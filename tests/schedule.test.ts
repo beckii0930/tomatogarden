@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defaultSchedule, recommendationAt } from '../src/schedule';
 describe('daily recommendations',()=>{
- it('matches boundaries in local time',()=>{expect(recommendationAt(defaultSchedule,new Date(2026,0,1,8,59))?.mode).toBe('🌱 Quick Start');expect(recommendationAt(defaultSchedule,new Date(2026,0,1,9,0))?.mode).toBe('🌿 Deep Work');expect(recommendationAt(defaultSchedule,new Date(2026,0,1,11,30))?.mode).toBe('🍅 Classic Focus');expect(recommendationAt(defaultSchedule,new Date(2026,0,1,18,0))).toBeUndefined();});
+ it('matches boundaries and leaves gaps in local time',()=>{expect(recommendationAt(defaultSchedule,new Date(2026,0,1,9,0))?.mode).toBe('🌿 Deep Work');expect(recommendationAt(defaultSchedule,new Date(2026,0,1,10,0))).toBeUndefined();expect(recommendationAt(defaultSchedule,new Date(2026,0,1,11,0))?.mode).toBe('🍅 Classic Focus');expect(recommendationAt(defaultSchedule,new Date(2026,0,1,18,0))).toBeUndefined();});
  it('honors custom periods and ignores invalid ranges',()=>{const schedule=[{start:'14:00',end:'13:00',mode:'invalid',description:''},{start:'12:00',end:'15:00',mode:'Custom',description:'hello'}];expect(recommendationAt(schedule,new Date(2026,0,1,14,0))?.mode).toBe('Custom');});
 });
 

@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
     const html = await response.clone().text();
     await cache.put('./index.html', response);
     const assets = [...html.matchAll(/(?:src|href)="([^"]*assets\/[^\"]+)"/g)].map(match => match[1]);
-    await cache.addAll(['./manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './notification.wav', ...assets]);
+    await cache.addAll(['./manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './notification.wav', './rest-complete.wav', './garden-chime.wav', ...assets]);
     await self.skipWaiting();
   })());
 });

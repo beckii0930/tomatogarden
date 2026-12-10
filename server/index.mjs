@@ -35,7 +35,7 @@ const handler=toNodeHandler(auth); const dist=resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.wav':'audio/wav','.webmanifest':'application/manifest+json'};
 createServer(async(req,res)=>{try{
  const pathname=new URL(req.url || '/',origin).pathname;
- if(pathname==='/api/auth-config'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({emailEnabled,googleEnabled,developmentEmail:!production && !mailConfigured}));return;}
+ if(pathname==='/api/auth-config'){res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({emailEnabled,googleEnabled,googleClientId:googleEnabled ? process.env.GOOGLE_CLIENT_ID.trim() : null,microsoftClientId:process.env.MICROSOFT_CLIENT_ID?.trim() || null,developmentEmail:!production && !mailConfigured}));return;}
  if(pathname.startsWith('/api/auth/')){await handler(req,res);return;}
  if(!production){res.writeHead(404);res.end();return;}
  let path=resolve(dist,`.${decodeURIComponent(pathname)}`);if(path!==dist && !path.startsWith(dist+sep)){res.writeHead(403);res.end();return;}

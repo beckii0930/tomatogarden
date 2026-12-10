@@ -1,12 +1,14 @@
-export type Recommendation = { start: string; end: string; mode: string; description: string };
+export type Recommendation = { start: string; end: string; mode: string; description: string; projectId?: string };
 export const defaultSchedule: Recommendation[] = [
- { start:'07:00', end:'09:00', mode:'🌱 Quick Start', description:'Build momentum, check emails, and plan your day.' },
- { start:'09:00', end:'11:30', mode:'🌿 Deep Work', description:'Tackle complex tasks while your mind is fresh.' },
- { start:'11:30', end:'13:00', mode:'🍅 Classic Focus', description:'Finish outstanding tasks before lunch.' },
- { start:'13:00', end:'14:00', mode:'🌱 Quick Start', description:'Ease back into work after lunch.' },
- { start:'14:00', end:'16:00', mode:'🍅 Classic Focus', description:'Maintain steady afternoon productivity.' },
- { start:'16:00', end:'18:00', mode:'🌱 Quick Start', description:'Wrap up loose ends and prepare for tomorrow.' },
+ { start:'09:00', end:'10:00', mode:'🌿 Deep Work', description:'Make space for meaningful work.' },
+ { start:'11:00', end:'11:30', mode:'🍅 Classic Focus', description:'Give one task your attention.' },
+ { start:'14:00', end:'14:30', mode:'🍅 Classic Focus', description:'Settle into an afternoon task.' },
 ];
+/** Update only the untouched former default; preserve all user edits. */
+export function migrateDefaultSchedule(items:Recommendation[]):Recommendation[] {
+ const old=[['07:00','09:00','🌱 Quick Start','Build momentum, check emails, and plan your day.'],['09:00','11:30','🌿 Deep Work','Tackle complex tasks while your mind is fresh.'],['11:30','13:00','🍅 Classic Focus','Finish outstanding tasks before lunch.'],['13:00','14:00','🌱 Quick Start','Ease back into work after lunch.'],['14:00','16:00','🍅 Classic Focus','Maintain steady afternoon productivity.'],['16:00','18:00','🌱 Quick Start','Wrap up loose ends and prepare for tomorrow.']];
+ return items.length===old.length && items.every((x,i)=>Object.keys(x).length===4 && x.start===old[i][0] && x.end===old[i][1] && x.mode===old[i][2] && x.description===old[i][3]) ? defaultSchedule.map(x=>({...x})) : items;
+}
 export function recommendationAt(schedule: Recommendation[], now: Date): Recommendation | undefined {
  const time = now.getHours()*60+now.getMinutes();
  const minutes = (value:string) => { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return NaN; const [h,m]=value.split(':').map(Number); return h*60+m; };

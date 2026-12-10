@@ -157,3 +157,79 @@ main{padding-top:8px}.intro h1{margin-top:0}@media(max-width:700px){main{padding
 .harvest-fruit.fruit-aurora{background:linear-gradient(135deg,#b4d8c2 0%,#8bbccc 50%,#bdabd8 100%);box-shadow:inset -2px -2px #718f9e55}.harvest-fruit.fruit-peaches{background:linear-gradient(135deg,#ffe2a5 0%,#f3a98d 52%,#dc90ab 100%);box-shadow:inset -2px -2px #bc807d55}
 
 .preview-colors{display:block;margin:7px auto 0;padding:4px 6px;border:0;background:transparent;color:#829878;font-size:10px;text-decoration:underline;text-underline-offset:2px}.dark .preview-colors{color:#c5d4bf}
+
+/* Project gardens */
+.project-select-row{display:flex;align-items:end;gap:10px;margin:8px 0}.project-select-row label,.project-fields label,.journal-row label,.project-journal .section-heading label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600}.project-select-row select{max-width:190px}.project-select-row button,.project-card button,.project-period button,.project-actions button,.project-suggestion button{border:1px solid var(--border,#ddd);border-radius:9px;padding:7px 10px;background:transparent;color:inherit;cursor:pointer}.project-select-row button{white-space:nowrap}.project-suggestion{display:flex;align-items:center;gap:8px;font-size:12px;margin:5px 0}.project-suggestion span{flex:1}.project-suggestion button:disabled,.project-card button:disabled{opacity:.45;cursor:not-allowed}.project-main{max-width:1120px;margin:24px auto;padding:0 20px 50px}.project-page-heading,.project-toolbar,.project-card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}.project-page-heading h1{margin:8px 0;font-size:28px}.project-page-heading p{margin:0;opacity:.75}.project-page-heading .primary{white-space:nowrap}.project-form,.project-analytics,.project-journal{padding:22px;margin-top:18px}.project-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.project-fields input,.project-fields select,.project-select-row select,.journal-row select,.project-journal select,.calendar-inline-times select{min-width:0;width:100%;border:1px solid #a8b3a1;border-radius:8px;background:transparent;color:inherit;padding:8px}.project-fields input[type=color]{height:38px;padding:3px}.project-wide{grid-column:span 2}.project-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.project-actions .primary{color:white;background:#b85848}.project-error{color:#b84e43}.project-toolbar{margin:22px 0 12px;flex-wrap:wrap}.project-period{display:flex;flex-wrap:wrap;gap:5px}.project-period button[aria-pressed=true]{background:#708b73;color:white;border-color:#708b73}.project-archive-toggle{font-size:13px;display:flex;align-items:center;gap:6px}.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.project-card{padding:16px;min-width:0}.project-card-heading{align-items:start}.project-card h2,.project-analytics h2,.project-journal h2{font-size:19px;margin:3px 0}.project-card-heading p{font-size:13px;margin:4px 0;opacity:.75}.project-card-body{display:flex;align-items:center;gap:8px}.project-plant{flex:0 0 140px}.project-plant .art{width:140px;height:145px;overflow:hidden}.project-plant .pot-plant{transform:scale(calc(.58 * var(--plant-growth,1))) !important;transform-origin:center bottom}.project-plant .plant-count{font-size:10px}.project-card-stats{display:flex;flex-direction:column;gap:5px;font-size:13px;min-width:0}.project-card-stats small{opacity:.8}.project-goal{display:flex;flex-direction:column;gap:3px;font-size:11px}.project-goal progress{width:100%;height:6px;accent-color:#758f71}.project-card-actions{display:flex;justify-content:flex-end;gap:6px;border-top:1px solid #82957a44;padding-top:10px}.distribution{display:grid;gap:11px;margin-top:16px}.distribution-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(80px,2fr) auto;align-items:center;gap:10px;font-size:13px}.distribution-track{height:10px;background:#82957a33;border-radius:10px;overflow:hidden}.distribution-track div{height:100%;border-radius:10px}.journal-list{max-height:360px;overflow:auto}.journal-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #82957a44}.journal-row div{display:flex;flex-direction:column;gap:3px}.journal-row small{opacity:.7}.journal-row label{width:180px}.project-analytics>p,.project-journal>p{opacity:.75}.compact-block{flex-wrap:wrap}.compact-block label{min-width:0}
+@media(max-width:650px){.project-main{padding:0 12px 30px}.project-page-heading{align-items:start}.project-page-heading h1{font-size:22px}.project-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.project-grid{grid-template-columns:1fr}.project-form,.project-analytics,.project-journal{padding:15px}.project-select-row select{max-width:155px}.project-select-row button{font-size:12px}.calendar-inline-times{flex-wrap:wrap}.distribution-row{grid-template-columns:minmax(80px,1fr) minmax(50px,1fr) auto}}
+
+/* Match project typography to the timer and schedule screens. */
+.project-page-heading h1{font:32px 'DM Serif Display',serif;letter-spacing:-.3px}
+.project-page-heading p{font-size:12px;color:#8b9a86;opacity:1}
+.project-card h2,.project-analytics h2,.project-journal h2,.project-form h2{font-family:'DM Serif Display',serif;font-size:20px;font-weight:400;letter-spacing:-.3px}
+.project-page button,.project-page input,.project-page select,.project-select-row select{font-family:inherit}
+.project-page button,.project-fields label,.project-select-row label,.journal-row label,.project-journal .section-heading label,.project-archive-toggle{font-size:12px}
+.project-card-heading p,.project-card-stats,.distribution-row,.journal-row,.project-analytics>p,.project-journal>p{font-size:12px}
+.dark .project-page-heading h1,.dark .project-card h2,.dark .project-analytics h2,.dark .project-journal h2,.dark .project-form h2{color:#f0f2e8}
+.dark .project-page-heading p{color:#c5d4bf}
+@media(max-width:700px){.project-page-heading h1{font-size:25px}.project-card h2,.project-analytics h2,.project-journal h2,.project-form h2{font-size:17px}}
+
+/* Keep the project picker with the other focus controls. */
+.focus-card .work-settings{grid-template-columns:minmax(78px,.65fr) minmax(100px,1fr) minmax(100px,1fr) minmax(110px,1fr)}
+.project-gardens-link{padding:0 14px 10px}.project-gardens-link button{border:0;padding:0;background:transparent;color:#697d68;font-family:inherit;font-size:11px;font-weight:700}.dark .project-gardens-link button{color:#c5d5bf}
+@media(max-width:700px){.focus-card .work-settings{grid-template-columns:minmax(75px,.7fr) minmax(85px,1fr) minmax(85px,1fr)}.focus-card .rhythm-display{grid-column:1/-1}}
+.project-fields input[type=color]{width:52px;max-width:100%}
+
+.project-fields .project-goal-field input{max-width:110px}.project-fields .project-deadline-field input{max-width:165px}.project-fields .project-wide{grid-column:1/-1}
+@media(max-width:650px){.project-fields:has(.project-goal-field){grid-template-columns:repeat(3,minmax(0,1fr))}.project-fields .project-goal-field input,.project-fields .project-deadline-field input{max-width:100%}}
+.project-fields>label:first-child,.project-fields>label:nth-child(2){grid-column:span 2}
+@media(max-width:650px){.project-fields>label:nth-child(2){grid-column:span 1}}
+.project-fields{grid-template-columns:minmax(140px,1.5fr) 68px minmax(105px,1fr) minmax(105px,1fr) minmax(145px,1.1fr);gap:10px}
+.project-fields>label:first-child,.project-fields>label:nth-child(2){grid-column:auto}
+.project-fields .project-goal-field input,.project-fields .project-deadline-field input{max-width:none}
+@media(max-width:700px){.project-fields:has(.project-goal-field){grid-template-columns:minmax(125px,1.3fr) 65px minmax(100px,1fr) minmax(100px,1fr) minmax(135px,1fr);overflow-x:auto}.project-fields>label:nth-child(2){grid-column:auto}}
+/* Keep the complete plant inside its garden circle and align card content. */
+.project-card{display:flex;flex-direction:column}
+.project-card-heading{min-height:58px}
+.project-card-body{flex:1;min-height:164px}
+.project-plant .art{overflow:visible;margin:0 0 18px;transform:none}
+.project-plant .pot-plant{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(calc(.5 * var(--plant-growth,1)))!important;transform-origin:center}
+.project-plant .plant-count{bottom:-14px}
+.project-card-actions{margin-top:auto}
+
+.project-heading-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.project-heading-actions .project-card-actions{border:0;padding:0;margin:0}.project-card-body{align-items:flex-end}.project-card-stats{align-self:center}.project-plant .art{margin-bottom:18px}
+@media(max-width:420px){.project-heading-actions{gap:3px}.project-heading-actions button{padding:6px}}
+/* Anchor the pot while extra harvest layers grow upward. */
+.project-plant .art{height:175px;align-items:end}
+.project-plant .pot-plant{top:auto;bottom:12px;left:50%;transform:translateX(-50%) scale(calc(.5 * var(--plant-growth,1)))!important;transform-origin:center bottom}
+.project-card-body{min-height:194px}
+.project-plant .art{width:140px;height:140px;border-radius:50%}
+
+.skip-rest{display:block;margin:8px auto 0;padding:3px 5px;border:0;background:transparent;color:#697d68;font-family:inherit;font-size:11px;font-weight:600}.dark .skip-rest{color:#c5d5bf}
+.distribution-row{grid-template-columns:minmax(110px,1fr) minmax(80px,2fr) 100px}.distribution-row strong{text-align:right;white-space:nowrap}
+@media(max-width:650px){.distribution-row{grid-template-columns:minmax(80px,1fr) minmax(50px,1fr) 82px}}
+
+.habits-project-goals{display:grid;gap:7px;margin:8px 0 12px;font-size:10px}.habits-project-goals>strong{font-size:11px}.habits-goal>div{display:flex;justify-content:space-between;gap:8px}.habits-goal progress{display:block;width:100%;height:6px;margin-top:4px;accent-color:#819b78}.dark .habits-project-goals{color:#d5e2cf}
+
+.today-history .stats:has(.habits-project-stat){grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}.habits-project-stat small{overflow-wrap:anywhere}
+.today-history .stats:has(.habits-project-stat){display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.today-history .stats:has(.habits-project-stat)>div{display:grid;grid-template-columns:24px auto;column-gap:6px;min-width:0}
+.today-history .stats:has(.habits-project-stat) .stat-icon{width:24px;height:24px;font-size:12px}
+.today-history .stats:has(.habits-project-stat) strong{font-size:17px;line-height:1.15;white-space:nowrap}
+.today-history .stats:has(.habits-project-stat) strong i{font-size:10px}
+.today-history .stats:has(.habits-project-stat) small{font-size:9px;white-space:nowrap;margin-top:3px}
+
+.habits-goal-details{font-size:10px;margin:0 0 10px}.habits-goal-details summary{color:#708c70;cursor:pointer;font-weight:700}.habits-goal-details p{display:flex;justify-content:space-between;gap:8px;margin:6px 0}.dark .habits-goal-details summary{color:#c5d5bf}
+
+.project-fields{grid-template-columns:minmax(125px,1.4fr) 65px 68px minmax(100px,1fr) minmax(100px,1fr) minmax(140px,1.1fr)}
+@media(max-width:700px){.project-fields:has(.project-goal-field){grid-template-columns:minmax(125px,1.3fr) 65px 68px minmax(100px,1fr) minmax(100px,1fr) minmax(135px,1fr)}}
+
+.project-suggestion{display:flex;align-items:center;gap:10px;margin:4px 14px 10px;padding:10px 12px;border:1px solid #e4ebdd;border-radius:10px;background:#f5f8f0}.project-suggestion .project-suggestion-icon{flex:none;display:grid;place-items:center;width:32px;height:32px;background:#e8f0e3;border-radius:9px;font-size:16px}.project-suggestion-copy{flex:1;min-width:0}.project-suggestion-copy>span{display:block;color:#81947b;font-size:9px;font-weight:700;letter-spacing:.8px}.project-suggestion-copy strong{display:block;color:#435b46;font-size:12px;margin:2px 0}.project-suggestion-copy p{margin:0;color:#738571;font-size:10px;line-height:1.4}.project-suggestion .project-suggestion-use{flex:none;background:#fffefa;border-color:#d9e5d4;color:#587658;font-size:10px;font-weight:700;padding:7px 9px}.project-suggestion .project-suggestion-dismiss{flex:none;border:0;padding:3px 5px;color:#7b8e79;font-size:16px;line-height:1}.dark .project-suggestion{background:#303f32;border-color:#485c48}.dark .project-suggestion-icon{background:#415441}.dark .project-suggestion-copy>span,.dark .project-suggestion-copy p{color:#c0d1b9}.dark .project-suggestion-copy strong{color:#eef3e9}.dark .project-suggestion .project-suggestion-use{background:#3b4d3d;border-color:#607460;color:#eef3e9}.dark .project-suggestion .project-suggestion-dismiss{color:#c0d1b9}@media(max-width:480px){.project-suggestion{gap:7px;margin-inline:10px;padding:8px}.project-suggestion .project-suggestion-icon{width:28px;height:28px}.project-suggestion .project-suggestion-use{padding:6px}}
+
+.project-suggestion{margin:0 14px 6px;padding:6px 8px;gap:7px}.project-suggestion .project-suggestion-icon{width:25px;height:25px;font-size:13px}.project-suggestion-copy>span{font-size:8px}.project-suggestion-copy strong{display:inline;font-size:10px;margin:0 5px 0 0}.project-suggestion-copy p{display:inline;font-size:9px}.project-suggestion .project-suggestion-use{padding:5px 7px;font-size:9px}.project-suggestion .project-suggestion-dismiss{font-size:14px}
+
+.project-fields .project-priority-field{grid-column:1}.project-fields .project-wide{grid-column:2/-1}
+.project-card-heading>div:first-child{min-width:0;flex:1}.project-card-heading h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.project-heading-actions,.project-heading-actions .project-card-actions{flex-wrap:nowrap;flex:none}.project-heading-actions button{white-space:nowrap;padding:6px 8px;font-size:11px}@media(max-width:420px){.project-heading-actions{gap:3px}.project-heading-actions button{padding:5px;font-size:10px}}
+
+.project-card>.project-heading-actions{justify-content:flex-end;margin-top:auto;padding-top:10px}.project-card-heading{min-height:0}
+
+.chime-settings{display:grid;gap:8px;padding:10px 0}.chime-row{display:flex;align-items:end;gap:8px}.chime-row label{display:grid;gap:5px;flex:1;color:#697d68;font-size:11px;font-weight:700}.chime-row select{width:100%;padding:8px;border:1px solid #e3e8dc;border-radius:8px;background:#fffefa;color:#34483c;font:inherit}.chime-row button{padding:8px 10px;border:1px solid #e3e8dc;border-radius:8px;background:transparent;color:#697d68;font-family:inherit;font-size:11px;font-weight:600}.dark .chime-row label,.dark .chime-row button{color:#c5d5bf}.dark .chime-row select{background:#344336;border-color:#596c59;color:#f0f2e8}
